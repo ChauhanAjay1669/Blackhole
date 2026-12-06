@@ -174,26 +174,16 @@ class DiscordPresenceTest {
     @Test
     fun buttonsOpenTheTrackAndTheProject() {
         val buttons = DiscordPresence.buildActivity(state(), NOW_MS)["buttons"]!!.jsonArray
-        assertEquals(2, buttons.size)
-        assertEquals("Listen On LastWave", buttons[0].jsonObject["label"]?.jsonPrimitive?.content)
+        assertEquals(1, buttons.size)
+        assertEquals("Listen On Blackhole", buttons[0].jsonObject["label"]?.jsonPrimitive?.content)
         assertEquals(
             "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
             buttons[0].jsonObject["url"]?.jsonPrimitive?.content,
         )
-        assertEquals("Get LastWave", buttons[1].jsonObject["label"]?.jsonPrimitive?.content)
-        // Native build, not the desktop one.
-        assertEquals(
-            "https://github.com/Clash-Projects/LastWave-Native",
-            buttons[1].jsonObject["url"]?.jsonPrimitive?.content,
-        )
 
-        // No video id (a local/downloaded file): the first button has nowhere
-        // to deep-link, so it falls back to the releases page.
-        val local = DiscordPresence.buildActivity(state(track = track(videoId = null)), NOW_MS)["buttons"]!!.jsonArray
-        assertEquals(
-            "https://github.com/Clash-Projects/LastWave-Native/releases",
-            local[0].jsonObject["url"]?.jsonPrimitive?.content,
-        )
+        // No video id (a local/downloaded file): no external GitHub fallback buttons.
+        val local = DiscordPresence.buildActivity(state(track = track(videoId = null)), NOW_MS)
+        assertEquals(null, local["buttons"])
     }
 
     // ---- Timestamps -------------------------------------------------------
