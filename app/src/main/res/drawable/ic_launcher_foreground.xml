@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist Soundwave + Gradient for Blackhole, strictly within the 66dp adaptive safe zone -->
+    <path android:pathData="M31,48 A3,3 0 0 1 37,48 L37,60 A3,3 0 0 1 31,60 Z M41,38 A3,3 0 0 1 47,38 L47,70 A3,3 0 0 1 41,70 Z M51,31 A3,3 0 0 1 57,31 L57,77 A3,3 0 0 1 51,77 Z M61,39 A3,3 0 0 1 67,39 L67,69 A3,3 0 0 1 61,69 Z M71,47 A3,3 0 0 1 77,47 L77,61 A3,3 0 0 1 71,61 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="31"
+                android:startY="31"
+                android:endX="77"
+                android:endY="77"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFA855F7" />
+                <item android:offset="0.5" android:color="#FF6366F1" />
+                <item android:offset="1.0" android:color="#FF38BDF8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
