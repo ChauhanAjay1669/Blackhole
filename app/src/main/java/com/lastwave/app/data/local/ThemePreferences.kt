@@ -40,8 +40,8 @@ data class ThemePrefs(
     val amoled: Boolean = false,
     /** Optional liquid-glass materials; off by default for clean Material You surfaces. */
     val liquidGlass: Boolean = false,
-    /** Clean Material 3 navigation bar enabled by default. */
-    val md3NavBar: Boolean = true,
+    /** Clean full-width Material 3 navigation bar enabled by default. */
+    val md3NavBar: Boolean = false,
     /** Whether bottom navigation tabs are completely hidden. */
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
@@ -81,7 +81,7 @@ class ThemePreferences @Inject constructor(
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
                 liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: false,
-                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: true,
+                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
                 uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
                 lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,

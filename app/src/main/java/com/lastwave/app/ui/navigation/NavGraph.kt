@@ -276,6 +276,7 @@ fun LastWaveNavHost(
                 onOpenSearch = { navController.navigate(Screen.Search.createRoute()) },
                 onOpenDiscover = { navController.navigate(Screen.Discover.route) },
                 onOpenGenres = { navController.navigate(Screen.Genres.route) },
+                onOpenDjStudio = { navController.navigate(Screen.DjStudio.route) { launchSingleTop = true } },
                 onOpenListeningStats = { navController.navigate(Screen.ListeningStats.route) },
                 onOpenFriends = { navController.navigate(Screen.Friends.route) },
                 onOpenFriendProfile = { username, displayName, avatarUrl ->
@@ -414,6 +415,14 @@ fun LastWaveNavHost(
                         // since MainShell always shows Playlists as one of its tabs
                         // and the user lands back wherever they left MainShell.
                     },
+                )
+            }
+        }
+
+        composable(Screen.DjStudio.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.lastwave.app.ui.dj.DjStudioScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
                 )
             }
         }
