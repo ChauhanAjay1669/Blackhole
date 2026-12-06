@@ -270,8 +270,10 @@ fun DjStudioScreen(
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     ArtworkImage(
-                                        url = track.artworkUrl,
-                                        contentDescription = track.title,
+                                        name = track.title,
+                                        artist = track.artist,
+                                        embeddedUrl = track.artworkUrl,
+                                        fallbackIcon = Icons.Filled.Album,
                                         modifier = Modifier
                                             .size(44.dp)
                                             .clip(RoundedCornerShape(10.dp)),
@@ -392,10 +394,12 @@ private fun DjDeckCard(
                         .graphicsLayer { rotationZ = rotation },
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (deck.track?.artworkUrl != null) {
+                    if (deck.track != null) {
                         ArtworkImage(
-                            url = deck.track.artworkUrl,
-                            contentDescription = deck.track.title,
+                            name = deck.track.title,
+                            artist = deck.track.artist,
+                            embeddedUrl = deck.track.artworkUrl,
+                            fallbackIcon = Icons.Filled.Album,
                             modifier = Modifier
                                 .size(54.dp)
                                 .clip(CircleShape),
