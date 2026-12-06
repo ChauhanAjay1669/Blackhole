@@ -902,6 +902,7 @@ private fun LandscapeArtworkContent(
         artist = track.artist,
         embeddedUrl = track.artworkUrl,
         resolvedUrl = resolvedArtworkUrl,
+        isPlaying = state.isPlaying,
         bottomFade = 0f,
         alpha = if (canvasCover >= 0.95f) 0f else (1f - canvasCover).coerceIn(0f, 1f),
         modifier = modifier,

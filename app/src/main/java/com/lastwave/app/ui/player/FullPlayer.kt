@@ -939,6 +939,7 @@ internal fun FullPlayer(
                             artist = track.artist,
                             embeddedUrl = track.artworkUrl,
                             resolvedUrl = resolvedAmbientUrl,
+                            isPlaying = state.isPlaying,
                             bottomFade = 0.38f,
                             alpha = heroAlpha * heroCover,
                             modifier = Modifier.fillMaxSize().then(lyricsArtBlurModifier),
