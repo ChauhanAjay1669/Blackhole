@@ -6,19 +6,19 @@ on:
     paths-ignore:
       - '**.md'
       - 'Screenshot/**'
-      - '**.yml'
   pull_request:
     branches: [ main, master ]
     paths-ignore:
       - '**.md'
       - 'Screenshot/**'
-      - '**.yml'
   workflow_dispatch:
 
 jobs:
   build:
     name: Build Release APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
       ADDON_CLIENT_SECRET: ${{ secrets.ADDON_CLIENT_SECRET }}
@@ -129,3 +129,17 @@ jobs:
           name: Blackhole-v${{ steps.prep_apk.outputs.version }}-APK
           path: final_apk/*
           if-no-files-found: error
+
+      - name: Publish Direct APK to GitHub Release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.prep_apk.outputs.version }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" final_apk/*.apk final_apk/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" final_apk/*.apk final_apk/SHA256SUMS.txt \
+              --title "Blackhole $TAG" \
+              --notes "Direct APK download for Blackhole $TAG."
+          fi
